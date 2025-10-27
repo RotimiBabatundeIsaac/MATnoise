@@ -37,9 +37,17 @@ min_width = 0.1; %0.06; %0.18; %0.06
 max_width = 0.1; %0.10; %0.30; %0.10
 %%% --- Parameters forpick_ftan_ridges_robust --- %%% 
 opts.Nu = 400; %           (default 400)   % # velocity samples
-opts.nBranches = 2; %    (default 2)     % # dispersion branches to pick
-opts.per_bounds = [6 max(periods); % vector defining period range allowed for each mode (0, 1, 2....)
-                   4 8];
+
+%adjust ridge picker to bounds specified by the period range , best fest for single mode branch
+
+%opts.nBranches = 2; %    (default 2)     % # dispersion branches to pick
+%opts.per_bounds = [6 max(periods); % vector defining period range allowed for each mode (0, 1, 2....)
+%                   4 8];
+
+periods = 1 ./ flip(linspace(frange_fit(1), frange_fit(2), Npers));
+opts.nBranches  = 1;
+opts.per_bounds = [min(periods) max(periods)];
+
 opts.lambda_dU = 30; %    (default 150)   % smoothness penalty on ?U (km/s)^2
 opts.max_jump_U = 0.25; %   (default 0.5)   % max |?U| per period step (km/s)
 opts.w_amp = 1; %        (default 1.0)   % weight on amplitude score
